@@ -31,6 +31,9 @@ const ScrollToTop = () => {
 // Revela blocos com fade + subida conforme entram na tela (estilo USITEMB).
 const REVEAL_SELECTORS = [
   "[data-reveal]",
+  // páginas internas: cada bloco das seções entra igual à home (26/11/2026)
+  ".pagina-interna .section-industrial > .container > *",
+  ".pagina-interna .section-blue-gradient > .container > *",
   ".svc-card",
   ".cc-card",
   ".segment-carousel",

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
+import HeroInterno from "@/components/HeroInterno";
 import Footer from "@/components/Footer";
 import { usePageSEO } from "@/hooks/usePageSEO";
 
@@ -38,22 +39,15 @@ const OQueERevestimentoGrafico = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main>
+      <main className="pagina-interna">
         <article>
-          <section className="about-hero">
-            <div className="container">
-              <div className="max-w-3xl mx-auto text-center">
-                <p className="about-eyebrow">Guia técnico</p>
-                <h1 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                  O que é revestimento gráfico para cilindros industriais
-                </h1>
-                <p className="text-white/90 text-lg md:text-xl leading-relaxed">
-                  Definição técnica, aplicações e importância do processo de
-                  revestimento gráfico na indústria de impressão.
-                </p>
-              </div>
-            </div>
-          </section>
+          <HeroInterno
+            eyebrow="Guia técnico"
+            titulo="O que é revestimento gráfico para"
+            destaque="cilindros industriais"
+            descricao="Definição técnica, aplicações e importância do processo de revestimento gráfico na indústria de impressão."
+            corDestino="hsl(var(--muted))"
+          />
 
           <section className="section-industrial bg-muted py-16 md:py-24">
             <div className="container max-w-3xl">

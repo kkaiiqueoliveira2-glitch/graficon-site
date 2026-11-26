@@ -1,26 +1,15 @@
-import { Link, useParams } from "react-router-dom";
-import {
-  ArrowRight,
-  Check,
-  ChevronRight,
-  AlertTriangle,
-  Camera,
-  Search,
-  FileCheck,
-} from "lucide-react";
+import { useParams } from "react-router-dom";
+import { Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { getServiceBySlug, services } from "@/data/services";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import PerguntarIA from "@/components/PerguntarIA";
+import HeroInterno from "@/components/HeroInterno";
+import FaqAnimado from "@/components/FaqAnimado";
+import { FeatureSteps, type Etapa } from "@/components/ui/feature-section";
+import { ColorChangeCard } from "@/components/ui/color-change-card";
 import FormularioOrcamento from "@/components/FormularioOrcamento";
 import { trackMetaEvent } from "@/lib/metaPixel";
 import { trackGoogleEvent } from "@/lib/gtagEvent";
@@ -29,25 +18,36 @@ import { miniatura } from "@/lib/miniatura";
 const SITE_URL = "https://graficonrevestimento.com.br";
 const WHATSAPP_NUMERO = "5511915291313";
 
-/** Como o atendimento funciona de verdade, na ordem em que acontece. */
-const PASSOS = [
+/** As mesmas 4 etapas da seção "Como funciona" da home, com as mesmas fotos. */
+const ETAPAS: Etapa[] = [
   {
-    icon: Camera,
     titulo: "Você manda a medida e a foto",
     texto:
-      "Diâmetro, comprimento e uma foto da peça. É o que permite avaliar o desgaste sem a peça sair do lugar.",
+      "Diâmetro, comprimento e uma foto da peça pelo WhatsApp. É o que permite avaliar o desgaste sem a peça sair do lugar.",
+    img: "/card-analise.webp",
+    alt: "Medição do diâmetro de um cilindro com paquímetro digital",
   },
   {
-    icon: Search,
     titulo: "Avaliamos se dá para recuperar",
     texto:
       "Nem toda peça compensa. Quando não compensar, falamos, em vez de empurrar um serviço que não resolve.",
+    img: miniatura("/services/svc-prova.webp", 720),
+    srcSet: `${miniatura("/services/svc-prova.webp", 720)} 720w, ${miniatura("/services/svc-prova.webp", 1200)} 1200w`,
+    alt: "Técnico conferindo a medida de um cilindro na bancada",
   },
   {
-    icon: FileCheck,
     titulo: "Você recebe um orçamento técnico",
     texto:
       "Em até 24 horas, com o escopo do que será feito e o prazo de entrega. Sem compromisso e sem valor genérico por telefone.",
+    img: "/card-revestimento.webp",
+    alt: "Superfície de um cilindro recuperado, com acabamento espelhado",
+  },
+  {
+    titulo: "A peça é recuperada",
+    texto:
+      "Com o orçamento aprovado, a peça passa pelo serviço descrito nele e é conferida na medida e na dureza antes da entrega.",
+    img: "/card-precisao.webp",
+    alt: "Cilindro sendo usinado no torno",
   },
 ];
 
@@ -73,6 +73,12 @@ const ServicoDetalhe = () => {
   if (!service) {
     return <NotFound />;
   }
+
+  // As duas últimas palavras do título vão para a Cor 3, como na home
+  const palavras = service.title.split(" ");
+  const corte = palavras.length >= 3 ? palavras.length - 2 : palavras.length - 1;
+  const tituloBase = palavras.slice(0, corte).join(" ");
+  const tituloDestaque = palavras.slice(corte).join(" ");
 
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
@@ -154,106 +160,68 @@ const ServicoDetalhe = () => {
     <div className="min-h-screen">
       <Header />
       <main>
-        {/* Banner.
-
-            A primeira dobra antes só tinha breadcrumb, título e subtítulo: nem
-            um botão. Quem chega de anúncio decide nos primeiros segundos, então
-            aqui entram as três provas que a Graficon tem de verdade e os dois
-            caminhos de contato, sem precisar rolar. */}
-        <section className="services-hero">
-          <div className="container">
-            <nav className="mb-5 flex items-center justify-center gap-1 text-sm text-white/70">
-              <Link to="/" className="hover:text-white">Início</Link>
-              <ChevronRight className="h-4 w-4" />
-              <Link to="/o-que-fazemos" className="hover:text-white">Serviços</Link>
-              <ChevronRight className="h-4 w-4" />
-              <span className="text-white">{service.title}</span>
-            </nav>
-
-            <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
-              <h1 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                {service.title}
-              </h1>
-              <p className="text-white/90 text-lg md:text-xl leading-relaxed">
-                {service.description}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                {[
-                  "+40 anos de profissão",
-                  "Diagnóstico técnico gratuito",
-                  "Avaliação pela foto",
-                ].map((t) => (
-                  <span key={t} className="contact-badge">
-                    <Check className="h-4 w-4 text-cyan" /> {t}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={registraWhatsApp("hero")}
-                  className="btn-wa px-8 py-4 text-base justify-center"
-                >
-                  <WhatsAppIcon className="h-5 w-5" />
-                  Falar no WhatsApp
-                </a>
-                <a
-                  href="#orcamento"
-                  className="btn-outline-white text-base justify-center"
-                >
-                  Mandar a medida da peça
-                </a>
-              </div>
-              {/* Mesmo aviso de escopo do formulário, aqui porque é onde o
-                  tráfego pago cai e clica antes de rolar a página. */}
-              <p className="mt-4 text-sm text-white/70">
-                Atendemos indústrias e gráficas. Não fazemos peças automotivas,
-                de moto ou decorativas.
-              </p>
-            </div>
+        {/* Hero no padrão da home (26/11/2026): degradê, brilho, selo,
+            Poppins Black com destaque na Cor 3, entrada em sequência e curva. */}
+        <HeroInterno
+          eyebrow="Qualidade industrial · +40 anos"
+          titulo={tituloBase}
+          destaque={tituloDestaque}
+          descricao={service.description}
+          migalhas={[
+            { label: "Início", to: "/" },
+            { label: "Serviços", to: "/o-que-fazemos" },
+            { label: service.title },
+          ]}
+          corDestino={service.dores && service.dores.length > 0 ? "hsl(var(--muted))" : "hsl(0 0% 100%)"}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {["+40 anos de profissão", "Diagnóstico técnico gratuito", "Avaliação pela foto"].map((t) => (
+              <span key={t} className="contact-badge">
+                <Check className="h-4 w-4 text-cyan" /> {t}
+              </span>
+            ))}
           </div>
-        </section>
 
-        {/* A dor antes do processo.
+          <div className="mt-8 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={registraWhatsApp("hero")}
+              className="btn-wa w-full justify-center whitespace-nowrap px-5 py-4 text-[15px] uppercase tracking-normal sm:w-auto sm:px-8 sm:text-base sm:tracking-wide"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Falar no WhatsApp
+            </a>
+            <a href="#orcamento" className="btn-outline-white w-full text-base uppercase tracking-wide sm:w-auto">
+              Mandar a medida da peça
+            </a>
+          </div>
+          {/* Aviso de escopo onde o tráfego pago cai e clica antes de rolar */}
+          <p className="mt-5 text-sm text-white/70">
+            Atendemos indústrias e gráficas. Não fazemos peças automotivas, de moto ou decorativas.
+          </p>
+        </HeroInterno>
 
-            Quem procura esse serviço não acorda querendo "controle de espessura
-            e dureza": ele tem uma máquina parada ou uma peça fora de medida. A
-            página começa pelo sintoma, na linguagem dele, e só depois explica o
-            que a Graficon faz a respeito.
-
-            Ícone de alerta em card neutro, nunca fundo vermelho: o tom do site é
-            técnico, não alarmista. */}
+        {/* A dor antes do processo, no bloco navy da seção de elastômeros */}
         {service.dores && service.dores.length > 0 && (
           <section className="section-industrial bg-muted">
             <div className="container">
-              <div className="max-w-3xl mb-10">
+              <div className="max-w-3xl mb-10" data-reveal>
                 <p className="section-eyebrow">Chegou aqui por causa disso?</p>
-                <h2 className="section-title">
-                  Os sinais de que a peça precisa de serviço
-                </h2>
+                <h2 className="section-title">Os sinais de que a peça precisa de serviço</h2>
               </div>
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className="sinais-grade" data-reveal>
                 {service.dores.map((d, i) => (
-                  <div
-                    key={i}
-                    className="rounded-xl bg-white p-6 shadow-sm"
-                    style={{ borderLeft: "4px solid hsl(var(--primary))" }}
-                  >
-                    <AlertTriangle
-                      className="h-6 w-6 text-primary mb-4"
-                      aria-hidden
-                    />
-                    <p className="text-foreground/90 leading-relaxed">{d}</p>
+                  <div key={i} className="sinais-card">
+                    <span className="sinais-num">0{i + 1}</span>
+                    <p className="leading-relaxed">{d}</p>
                   </div>
                 ))}
               </div>
-              <p className="mt-8 text-muted-foreground">
-                Se reconheceu a peça em algum desses, na maioria das vezes ela
-                volta a operar sem precisar comprar uma nova.{" "}
+              <p className="mt-8 text-muted-foreground" data-reveal>
+                Se reconheceu a peça em algum desses, na maioria das vezes ela volta a operar sem
+                precisar comprar uma nova.{" "}
                 <a href="#orcamento" className="text-primary underline underline-offset-2 font-medium">
                   Mande a medida e a foto
                 </a>{" "}
@@ -263,15 +231,12 @@ const ServicoDetalhe = () => {
           </section>
         )}
 
-        {/* Conteúdo: imagem + texto.
-
-            O H2 aqui era o mesmo texto do H1, repetido a uma rolagem de
-            distância. Agora ele diz o que a seção realmente entrega. */}
+        {/* Conteúdo: imagem + texto */}
         <section className="section-industrial bg-white">
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-              <figure className="m-0">
-                <div className="overflow-hidden rounded-2xl border border-border shadow-lg">
+              <figure className="m-0" data-reveal>
+                <div className="overflow-hidden rounded-2xl shadow-xl">
                   <img
                     src={service.image}
                     alt={`${service.title} na Graficon Revestimento de Cilindros`}
@@ -281,29 +246,23 @@ const ServicoDetalhe = () => {
                   />
                 </div>
                 <figcaption className="mt-3 text-sm text-muted-foreground">
-                  Laboratório próprio em São Paulo, com controle de processo em
-                  todas as etapas.
+                  Laboratório próprio em São Paulo, com controle de processo em todas as etapas.
                 </figcaption>
               </figure>
 
-              <div>
+              <div data-reveal>
                 <p className="section-eyebrow">Como resolvemos</p>
-                <h2 className="section-title mb-5">
-                  O que a Graficon faz com a sua peça
-                </h2>
+                <h2 className="section-title mb-5">O que a Graficon faz com a sua peça</h2>
                 {service.longDescription.map((p, i) => (
-                  <p key={i} className="text-muted-foreground leading-relaxed mb-4">
-                    {p}
-                  </p>
+                  <p key={i} className="text-muted-foreground leading-relaxed mb-4">{p}</p>
                 ))}
-
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-6 flex flex-wrap gap-2.5">
                   {service.bullets.map((b, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "hsl(var(--cyan) / 0.15)", border: "1px solid hsl(var(--cyan) / 0.4)" }}>
-                        <Check className="h-3.5 w-3.5 text-cyan" />
-                      </span>
-                      <span className="text-foreground/90">{b}</span>
+                    <li
+                      key={i}
+                      className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-primary"
+                    >
+                      <Check className="h-3.5 w-3.5 text-cyan" /> {b}
                     </li>
                   ))}
                 </ul>
@@ -312,119 +271,46 @@ const ServicoDetalhe = () => {
           </div>
         </section>
 
-        {/* Como funciona o atendimento.
+        {/* Como funciona: as mesmas etapas com rolagem da home */}
+        <FeatureSteps
+          etapas={ETAPAS}
+          eyebrow="Como funciona"
+          titulo={
+            <>
+              Da foto no WhatsApp <em>à peça recuperada</em>
+            </>
+          }
+          subtitulo="O atendimento começa pela peça, não por uma tabela de preço."
+          rodape={
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={registraWhatsApp("banda-atendimento")}
+              className="btn-wa w-full justify-center whitespace-nowrap px-5 py-4 text-[15px] uppercase tracking-normal sm:w-auto sm:px-8 sm:text-base sm:tracking-wide"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Falar no WhatsApp agora
+            </a>
+          }
+        />
 
-            O CTA de WhatsApp deixa de ser um botão solto no meio do texto e passa
-            a vir com o processo explicado. Quem hesita em chamar no WhatsApp
-            hesita por não saber o que vem depois do "oi" — três passos curtos
-            custam menos que qualquer argumento de venda. */}
-        <section className="section-blue-gradient py-16 md:py-24">
-          <div className="container">
-            <div className="max-w-3xl mx-auto text-center mb-12">
-              <p className="services-eyebrow">Como funciona</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-                Do primeiro contato ao orçamento
-              </h2>
-              <p className="text-white/85 text-lg leading-relaxed">
-                A Graficon recupera cilindros e hastes de máquinas industriais e
-                gráficas há mais de 40 anos, em São Paulo. O atendimento começa
-                pela peça, não por uma tabela de preço.
-              </p>
-            </div>
+        {/* Perguntas frequentes do serviço, com o efeito do FAQ da home */}
+        <FaqAnimado
+          titulo={`Dúvidas sobre ${service.title.toLowerCase()}`}
+          itens={service.faq}
+          promptIA={service.promptIA}
+          origemIA={`servico-${service.slug}`}
+        />
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-              {PASSOS.map((passo, i) => (
-                <div key={i} className="text-center md:text-left">
-                  <div className="flex items-center gap-3 justify-center md:justify-start mb-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/20">
-                      <passo.icon className="h-5 w-5 text-cyan" aria-hidden />
-                    </span>
-                    <span className="text-cyan font-bold text-sm tracking-widest">
-                      0{i + 1}
-                    </span>
-                  </div>
-                  <h3 className="text-white font-semibold text-lg mb-2">
-                    {passo.titulo}
-                  </h3>
-                  <p className="text-white/80 leading-relaxed text-sm">
-                    {passo.texto}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={registraWhatsApp("banda-atendimento")}
-                className="btn-wa px-8 py-4 text-base justify-center w-full sm:w-auto"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                Falar no WhatsApp agora
-              </a>
-              <a href="#orcamento" className="btn-outline-white text-base justify-center w-full sm:w-auto">
-                Prefiro preencher os dados <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-            <p className="mt-5 text-center text-white/60 text-sm">
-              Atendimento de segunda a quinta, 8h às 18h · Sexta, 8h às 15h
-            </p>
-          </div>
-        </section>
-
-        {/* Perguntas frequentes do serviço */}
-        <section className="section-industrial bg-white">
-          <div className="container max-w-3xl">
-            <div className="text-center mb-10">
-              <p className="section-eyebrow justify-center">Perguntas frequentes</p>
-              <h2 className="section-title">Dúvidas sobre {service.title.toLowerCase()}</h2>
-            </div>
-
-            <Accordion type="single" collapsible className="space-y-4">
-              {service.faq.map((f, i) => (
-                <AccordionItem key={i} value={`faq-${i}`} className="faq-item border-b-0">
-                  <AccordionTrigger className="text-left text-base font-semibold text-primary hover:no-underline py-5">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed pb-5">
-                    {f.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-
-            {/* Fecha o FAQ oferecendo uma segunda opinião neutra. Quem chega
-                aqui já leu as respostas da própria Graficon — a checagem externa
-                vale mais no fim da leitura do que no começo. */}
-            <div className="mt-8">
-              <PerguntarIA
-                prompt={service.promptIA}
-                origem={`servico-${service.slug}`}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Orçamento na própria página.
-
-            Antes daqui o único caminho era um link para /#contato, ou seja: o
-            visitante tinha que sair da página que respondeu a dúvida dele pra
-            pedir preço. Com a verba de tráfego caindo direto nestas URLs, esse
-            pulo era o vazamento mais caro do funil.
-
-            O campo da peça já vem preenchido com o serviço desta página, então
-            a mensagem chega no WhatsApp da consultora já classificada. */}
+        {/* Orçamento na própria página */}
         <section id="orcamento" className="section-industrial bg-muted scroll-mt-28 md:scroll-mt-32">
-          <div className="container max-w-3xl">
+          <div className="container max-w-3xl" data-reveal>
             <p className="section-eyebrow">Orçamento sem compromisso</p>
-            <h2 className="section-title mb-4">
-              Mande a medida e receba um orçamento técnico
-            </h2>
+            <h2 className="section-title mb-4">Mande a medida e receba um orçamento técnico</h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Preencha abaixo e a conversa abre no WhatsApp já com os dados da
-              peça. Sem formulário longo e sem esperar retorno de e-mail.
+              Preencha abaixo e a conversa abre no WhatsApp já com os dados da peça. Sem formulário
+              longo e sem esperar retorno de e-mail.
             </p>
             <FormularioOrcamento
               pecaPadrao={service.pecaPadrao}
@@ -435,38 +321,24 @@ const ServicoDetalhe = () => {
           </div>
         </section>
 
-        {/* Outros serviços */}
+        {/* Outros serviços com os cards que mudam de cor da home */}
         <section className="section-industrial bg-white">
           <div className="container">
-            <p className="section-eyebrow">Outros serviços</p>
-            <h2 className="section-title mb-10">Conheça também</h2>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="max-w-3xl mb-10" data-reveal>
+              <p className="section-eyebrow">Outros serviços</p>
+              <h2 className="section-title">Conheça também</h2>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3 md:gap-6">
               {others.map((s) => (
-                <Link key={s.slug} to={`/servicos/${s.slug}`} className="svc-card">
-                  <div className="svc-card-media">
-                    <img
-                      src={miniatura(s.image, 720)}
-                      srcSet={`${miniatura(s.image, 720)} 720w, ${s.image} 1800w`}
-                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 240px"
-                      alt={s.title}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[hsl(215_60%_10%/0.65)] to-transparent" />
-                    <div className="svc-card-icon absolute bottom-4 left-4">
-                      <s.icon className="h-6 w-6 text-cyan" />
-                    </div>
-                  </div>
-                  <div className="svc-card-body">
-                    <h3 className="text-xl font-semibold text-primary mb-3">{s.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm flex-1">
-                      {s.description}
-                    </p>
-                    <span className="svc-card-link">
-                      Saiba mais <ArrowRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </Link>
+                <ColorChangeCard
+                  key={s.slug}
+                  to={`/servicos/${s.slug}`}
+                  titulo={s.title}
+                  descricao={s.description}
+                  img={miniatura(s.image, 720)}
+                  srcSet={`${miniatura(s.image, 720)} 720w, ${miniatura(s.image, 1200)} 1200w`}
+                  sizes="(min-width: 1024px) 420px, (min-width: 768px) 33vw, calc(100vw - 4rem)"
+                />
               ))}
             </div>
           </div>

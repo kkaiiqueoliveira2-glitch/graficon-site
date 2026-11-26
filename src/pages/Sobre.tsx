@@ -1,5 +1,6 @@
 import { Users, Wrench, Briefcase, CheckCircle } from "lucide-react";
 import Header from "@/components/Header";
+import HeroInterno from "@/components/HeroInterno";
 import Footer from "@/components/Footer";
 import { WHATSAPP_URL_ORCAMENTO } from "@/components/WhatsAppFloatingButton";
 import { usePageSEO } from "@/hooks/usePageSEO";
@@ -54,22 +55,14 @@ const Sobre = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main>
-        <section className="about-hero">
-          <div className="container">
-            <div className="max-w-3xl mx-auto text-center">
-              <p className="about-eyebrow">Nossa história</p>
-              <h1 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                Sobre a Graficon
-              </h1>
-              <p className="text-white/90 text-lg md:text-xl leading-relaxed">
-                Especialistas em revestimento e recuperação de cilindros
-                industriais. Conhecimento técnico, qualidade e foco em desempenho
-                para soluções confiáveis em cada projeto.
-              </p>
-            </div>
-          </div>
-        </section>
+      <main className="pagina-interna">
+        <HeroInterno
+          eyebrow="Nossa história"
+          titulo="Sobre"
+          destaque="a Graficon"
+          descricao="Especialistas em revestimento e recuperação de cilindros industriais. Conhecimento técnico, qualidade e foco em desempenho para soluções confiáveis em cada projeto."
+          corDestino="hsl(var(--muted))"
+        />
 
         <section className="section-industrial bg-muted py-16 md:py-24">
           <div className="container">

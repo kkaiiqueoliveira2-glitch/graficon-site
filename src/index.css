@@ -2321,3 +2321,71 @@
       inset 0 2px 4px rgba(0, 0, 0, 0.2);
   }
 }
+
+/* ===== Páginas internas no padrão da home (26/11/2026) ===== */
+.hero-interno {
+  min-height: 520px;
+}
+@media (min-width: 768px) {
+  .hero-interno {
+    min-height: 640px;
+  }
+}
+.hero-interno-titulo {
+  font-size: clamp(2rem, 5.2vw, 4.25rem);
+}
+
+/* Entrada do hero em sequência: migalha, selo, título, texto, botões */
+@keyframes heroEntra {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.hero-entra {
+  animation: heroEntra 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 110ms + 80ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-entra {
+    animation: none;
+  }
+}
+
+/* Cards de "sinais" no mesmo bloco navy da capacidade (seção de elastômeros) */
+.sinais-grade {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: hsl(var(--brand-2));
+  box-shadow: 0 20px 40px -18px rgb(16 20 52 / 0.45);
+}
+@media (min-width: 768px) {
+  .sinais-grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.sinais-card {
+  background: hsl(var(--brand-1));
+  padding: 1.75rem;
+  color: rgb(255 255 255 / 0.85);
+  transition: background-color 0.35s ease;
+}
+.sinais-card:hover {
+  background: hsl(var(--brand-2));
+}
+.sinais-num {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+  color: hsl(var(--brand-3));
+}

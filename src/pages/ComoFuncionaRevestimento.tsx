@@ -9,6 +9,7 @@ import {
   Star,
 } from "lucide-react";
 import Header from "@/components/Header";
+import HeroInterno from "@/components/HeroInterno";
 import Footer from "@/components/Footer";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { trackMetaEvent } from "@/lib/metaPixel";
@@ -151,48 +152,28 @@ const ComoFuncionaRevestimento = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main>
+      <main className="pagina-interna">
         <article>
-          {/* HERO */}
-          <section className="bg-white border-b border-border pt-10 pb-12 md:pt-14 md:pb-14">
-            <div className="container">
-              <div className="max-w-3xl">
-                <nav className="text-sm text-muted-foreground mb-5">
-                  <Link to="/" className="hover:text-primary">Início</Link>
-                  <span className="mx-2">/</span>
-                  <span>Guia técnico</span>
-                </nav>
-
-                <p className="section-eyebrow">Rotogravura &amp; Flexografia</p>
-                <h1 className="text-2xl md:text-4xl font-bold text-foreground leading-tight mb-4">
-                  Como funciona o revestimento de cilindros para rotogravura e
-                  flexografia
-                </h1>
-                <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-                  O processo técnico, etapa por etapa, que define a durabilidade e a
-                  qualidade de impressão do seu cilindro. E os critérios para decidir
-                  entre revestir, recuperar ou trocar.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 border-t border-border">
-                  <a
-                    href={WHATSAPP_URL_ARTIGO}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => trackWhatsApp("hero-artigo")}
-                    className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-                  >
-                    <WhatsAppIcon className="h-4 w-4" />
-                    Solicitar avaliação técnica
-                  </a>
-                  <span className="text-sm text-muted-foreground">
-                    +40 anos de profissão · 100% controle de qualidade · Atendimento
-                    técnico em SP
-                  </span>
-                </div>
-              </div>
-            </div>
-          </section>
+          {/* HERO no padrão da home */}
+          <HeroInterno
+            eyebrow="Rotogravura & Flexografia"
+            titulo="Revestimento de cilindros para"
+            destaque={["rotogravura", "flexografia"]}
+            descricao="O processo técnico, etapa por etapa, que define a durabilidade e a qualidade de impressão do seu cilindro. E os critérios para decidir entre revestir, recuperar ou trocar."
+            migalhas={[{ label: "Início", to: "/" }, { label: "Guia técnico" }]}
+          >
+            <a
+              href={WHATSAPP_URL_ARTIGO}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackWhatsApp("hero-artigo")}
+              className="btn-wa w-full justify-center whitespace-nowrap px-5 py-4 text-[15px] uppercase tracking-normal sm:w-auto sm:px-8 sm:text-base sm:tracking-wide"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Solicitar avaliação técnica
+            </a>
+            <p className="mt-5 text-sm text-white/70">+40 anos de profissão · Atendimento técnico em SP</p>
+          </HeroInterno>
 
           {/* INTRO + IMAGEM */}
           <section className="section-industrial bg-white">
