@@ -481,7 +481,7 @@ export const services: Service[] = [
       "A peça nova demora e a máquina está parada",
     ],
     waMensagem:
-      "Olá! Vi a página de cilindro hidráulico no site. Tenho uma haste pra avaliar.",
+      "Olá! Vi a página de cilindro hidráulico no site. A máquina é: ___ / Medida da haste: ___",
     pecaPadrao: "Haste ou pistão de cilindro hidráulico",
     exemploMensagem:
       "Ex: haste riscada, pistão fora de medida, cilindro vazando...",
