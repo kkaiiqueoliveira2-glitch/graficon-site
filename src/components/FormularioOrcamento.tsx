@@ -88,13 +88,13 @@ const FormularioOrcamento = ({
       .filter(Boolean)
       .join(" × ");
 
+    // Só o que descreve o pedido, nunca quem pediu: empresa, nome, WhatsApp e
+    // o texto livre ficam fora. A Meta não aceita dado pessoal aberto em
+    // parâmetro de evento e pode restringir o pixel. Os dados do contato vão
+    // só na mensagem do WhatsApp, que é onde a consultora precisa deles.
     const conversionPayload = {
-      empresa: formData.empresa.trim(),
-      responsavel: formData.responsavel.trim(),
-      whatsapp: formData.whatsapp.trim(),
       peca: formData.peca.trim(),
-      medida,
-      mensagem: formData.mensagem.trim(),
+      tem_medida: medida.length > 0,
       canal: "site",
       origem,
     };
